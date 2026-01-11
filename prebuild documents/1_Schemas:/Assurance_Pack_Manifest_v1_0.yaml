@@ -1,0 +1,172 @@
+# ASSURANCE PACK MANIFEST v1.0
+# Decision Defence Artefact - Survives Hostile Review
+# Single export bundle for audit-ready assurance (Tier 4.8-4.9)
+
+pack_id: <uuid>
+pack_name: <descriptive name>  # e.g., "KS Engine Build v1.0 - Initial Build"
+pack_type: build | rebuild | validation | ecosystem_review
+
+# GENERATION METADATA
+generated_date: <ISO timestamp>
+generated_by_engine: <engine name + version>  # e.g., "KS Engine Validate v1.0"
+ecosystem_version: <string>  # e.g., "KS v1.0"
+human_sign_off: <human name>
+sign_off_date: <ISO timestamp>
+
+# CORE ARTEFACTS (Required - 9 Components)
+
+## 1. CEIB (Canonical Engine Intent Brief)
+ceib:
+  file_ref: <path to CEIB file>
+  ceib_id: <uuid>
+  hash: <sha256>
+  status: active | superseded
+  
+## 2. CONTEXT BRIEF
+context_brief:
+  file_ref: <path to Context Brief>
+  context_type: BUILD | REBUILD
+  hash: <sha256>
+  
+## 3. DECISION RECORD
+decision_record:
+  file_ref: <path to Decision Record>
+  decision_id: <uuid>
+  decision: GO | HOLD | FIX | REJECT
+  hash: <sha256>
+  
+## 4. VALIDATION REPORT
+validation_report:
+  file_ref: <path to Validation Report>
+  overall_quality_score: <0-100>
+  critical_issues: <count>
+  validator_sign_off: true | false
+  hash: <sha256>
+  
+## 5. EVIDENCE CLASSIFICATION
+evidence_classification:
+  validated_count: <integer>
+  inferred_count: <integer>
+  unknown_count: <integer>
+  evidence_sufficiency: sufficient | conditional | insufficient
+  
+  critical_unknowns: <list of UNKNOWN states that blocked GO or required override>
+  
+## 6. OVERRIDE LOG
+override_log:
+  override_count: <integer>
+  overrides:
+    - override_id: <string>
+      override_type: guardian_veto | human_chair | exceptional
+      reason: <string>
+      justification_ref: <file or evidence ID>
+      date: <ISO timestamp>
+  
+  abuse_detection:
+    threshold_exceeded: true | false
+    pattern_detected: <string or null>  # e.g., "5 overrides in 90 days"
+    human_review_required: true | false
+  
+## 7. HASH MANIFEST (Tamper-Evident Chain)
+hash_manifest:
+  ceib_hash: <sha256>
+  context_brief_hash: <sha256>
+  build_artefact_hash: <sha256>  # Hash of full build output bundle
+  validation_report_hash: <sha256>
+  decision_record_hash: <sha256>
+  assurance_pack_hash: <sha256>  # Hash of this manifest
+  
+  chain_integrity: verified | broken
+  broken_link: <which hash failed verification, or null>
+  
+## 8. REGRESSION STATUS
+regression_status:
+  golden_scenarios_run: <count>
+  golden_scenarios_passed: <count>
+  golden_scenarios_failed: <count>
+  
+  failure_details:
+    - scenario_id: <string>
+      failure_type: <critical | major | minor>
+      investigation_status: <pending | resolved | accepted>
+  
+  regression_harness_version: <string>
+  
+## 9. LOOKBACK PERIOD STATEMENT
+lookback_period:
+  start_date: <ISO timestamp>
+  end_date: <ISO timestamp>
+  duration_days: <integer>
+  justification: |
+    <Why this lookback period chosen. 
+     Example: "90 days covers 1 full release cycle + governance review.">
+  
+  period_adequacy: adequate | insufficient
+  adequacy_rationale: <string or null>
+
+# SUPPLEMENTARY ARTEFACTS (Optional but Recommended)
+
+## Intelligence Archive (if applicable)
+intelligence_archive:
+  present: true | false
+  intelligence_ids: <list of Intelligence Label UUIDs>
+  archive_location: <file path>
+  
+## Memory Contracts (if applicable)
+memory_contracts:
+  present: true | false
+  memory_ids: <list of Memory Contract UUIDs>
+  cross_session_count: <integer>
+  cross_engine_count: <integer>
+  
+## Governance Directives Applied
+governance_directives:
+  present: true | false
+  gd_ids: <list of GD-xxxx identifiers>
+  compliance_status:
+    - gd_id: <string>
+      compliant: true | false
+      notes: <string or null>
+
+## Ecosystem Intelligence Notes Referenced
+eins_referenced:
+  present: true | false
+  ein_ids: <list of EIN-xxxx identifiers>
+  adoption_status: <adopted | rejected | proposed>
+
+# AUDIT TRAIL
+audit_trail:
+  - event: <string>
+    timestamp: <ISO timestamp>
+    actor: <human | engine name>
+    action: <created | modified | approved | rejected>
+    
+# REPRODUCIBILITY VERIFICATION
+reproducibility:
+  can_independent_reviewer_reproduce: true | false
+  missing_artefacts: <list or null>
+  reproduction_blockers: <list or null>
+  
+  reproduction_instructions: |
+    <Step-by-step instructions for independent reviewer to reproduce 
+     governance reasoning from this Assurance Pack.>
+
+# ASSURANCE LEVEL DECLARATION
+assurance_level:
+  sa_aim_level: <1 | 2 | 3 | 4 | 5>
+  tier_achieved: <4.0 - 4.9>
+  production_ready: true | false
+  production_readiness_blockers: <list or null>
+
+# EXPORT METADATA
+export_format: single_bundle | multi_file
+compression: true | false
+encryption: true | false
+file_size_mb: <float>
+
+# USAGE NOTES
+# - Assurance Pack is auto-compiled by Validator at build completion
+# - Single export = audit-ready
+# - Independent reviewer can reproduce governance reasoning from pack alone
+# - No external context required (pack is self-contained)
+# - Survives hostile review (Tier 4.8 requirement)

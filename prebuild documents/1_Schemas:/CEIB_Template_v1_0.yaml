@@ -1,0 +1,56 @@
+# CEIB - Canonical Engine Intent Brief v1.0
+# Immutable intent specification for engines
+# Any change requires new CEIB with succession lineage
+
+ceib_id: <uuid>  # Generate unique identifier
+engine_name: <string>  # e.g., "KS Engine Build"
+engine_version: <string>  # e.g., "v1.0"
+
+intent_statement: |
+  <One paragraph: What this engine exists to do, bounded role, explicit scope>
+
+decision_context: |
+  <Why this engine exists in the ecosystem, what problem it solves, 
+   what would break without it, relationship to other engines>
+
+non_goals: |
+  <Explicit exclusions - what this engine must NEVER do:
+   - No intent reinterpretation
+   - No autonomous operation
+   - No memory writes (if applicable)
+   - Domain-specific constraints>
+
+tier_ceiling: 4.9  # Maximum governance tier (Tier-5 autonomy explicitly excluded)
+
+anti_autonomy_assertion: true  # Non-negotiable: no self-triggering, no self-promotion
+
+approved_by: <human name>
+approval_date: <ISO 8601 timestamp>
+
+hash: <sha256 of entire CEIB document>
+
+# SUCCESSION PROTOCOL
+# If this CEIB must evolve:
+# 1. Create new CEIB with new ceib_id
+# 2. Reference this CEIB as parent_ceib_id
+# 3. Justify divergence in succession_rationale
+# 4. Require human approval for successor
+
+parent_ceib_id: null  # null for initial CEIB, or parent UUID
+succession_rationale: null  # Required if parent_ceib_id present
+
+# LIFECYCLE
+status: active  # active | superseded | deprecated
+superseded_by: null  # UUID of successor CEIB (if status = superseded)
+superseded_date: null  # ISO timestamp when superseded
+
+# METADATA
+created_date: <ISO timestamp>
+ecosystem_version: <string>  # e.g., "v3.0 -> v4.0 upgrade"
+governance_framework: SA-AIM v1.0 | ACM v1.0 | IAUM v1.0
+
+# USAGE NOTES
+# - CEIB is phase-scoped, not eternal
+# - Immutable individually, but ecosystem may supersede via successor
+# - Hash binding: CEIB -> Context Brief -> Build -> Validation -> Decision Record
+# - Any hash mismatch = hard fail

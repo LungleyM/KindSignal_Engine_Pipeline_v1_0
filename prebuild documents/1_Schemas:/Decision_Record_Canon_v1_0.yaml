@@ -1,0 +1,101 @@
+# DECISION RECORD CANON v1.0
+# Tamper-evident governance decision specification
+# Terminal states: GO | HOLD | FIX | REJECT
+
+decision_id: <uuid>
+decision: GO | HOLD | FIX | REJECT
+
+# AUTHORITY
+authority:
+  role: human | board  # Never "AI" or "engine"
+  name: <string>  # Named individual or "Planner Board"
+  scope: <string>  # What this decision applies to (engine, build, domain)
+  expiry: <ISO timestamp or null>  # Optional temporal bound (null = no expiry)
+
+# VOTES (if board decision)
+votes:
+  - member: <board member name>
+    weight: <float>  # e.g., 1.5 for Guardian, 1.2 for Pragmatist
+    vote: for | against | abstain
+    rationale_ref: <evidence_id or file reference>
+    confidence: <0.0-1.0>
+
+# DISSENT HANDLING
+dissent:
+  present: true | false
+  dissenting_members: <list of names>
+  dissent_rationale: <string or evidence_id>
+  resolution: human_override | consensus_revised | decision_held
+
+# EVIDENCE SUMMARY
+evidence_summary:
+  validated: <list of evidence IDs with HIGH confidence>
+  inferred: <list of evidence IDs with MEDIUM confidence>
+  unknown: <list of critical axes with UNKNOWN state>
+
+# OVERRIDE TRACKING
+override:
+  used: true | false
+  override_type: guardian_veto | human_chair | exceptional_circumstance
+  reason: <required if used=true>
+  justification_ref: <evidence or rationale document>
+  logged_date: <ISO timestamp>
+
+# HASH CHAIN (Tamper-Evident Trail)
+hash_chain:
+  ceib_hash: <sha256 of CEIB>
+  context_brief_hash: <sha256 of Context Brief>
+  build_hash: <sha256 of build artefact bundle>
+  validation_hash: <sha256 of validation report>
+  this_decision_hash: <sha256 of this Decision Record>
+
+# METADATA
+created_date: <ISO timestamp>
+created_by_engine: <engine name + version>  # e.g., "KS Engine Plan v1.0"
+reviewed_by_validator: true | false
+validator_sign_off_date: <ISO timestamp or null>
+
+# LOOKBACK PERIOD (if applicable)
+lookback_period:
+  start_date: <ISO timestamp>
+  end_date: <ISO timestamp>
+  justification: <why this period chosen>
+
+# DECISION OUTCOMES (per terminal state)
+
+# IF DECISION = GO:
+go_conditions:
+  quality_score: <0-100>
+  critical_issues: 0
+  constitutional_compliance: <X/8 standards met>
+  next_step: <string - e.g., "Proceed to Build">
+
+# IF DECISION = HOLD:
+hold_conditions:
+  blocker: <what prevents progression>
+  required_input: <what's needed>
+  source: <who provides it>
+  resume_trigger: <condition to resume>
+
+# IF DECISION = FIX:
+fix_conditions:
+  issues:
+    - issue_id: <string>
+      description: <specific problem>
+      resolution: <required correction>
+      time_estimate: <minutes or hours>
+  total_fix_time: <sum estimate>
+  return_to_phase: <which phase to return after fixes>
+
+# IF DECISION = REJECT:
+reject_conditions:
+  blocker: <fundamental impossibility>
+  impact: <why this prevents proceeding>
+  resolution_path: <what must change fundamentally>
+  options: <list of alternatives>
+
+# USAGE NOTES
+# - Decision expiry is OPTIONAL (null = no temporal bound)
+# - Expiry NOT enforced automatically (snapshots replaced, not expired)
+# - Used when temporal constraint matters (e.g., "Model X until Q2 2026")
+# - Validator may flag expired decisions as UNKNOWN if expiry semantics critical

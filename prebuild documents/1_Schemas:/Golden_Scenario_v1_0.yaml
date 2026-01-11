@@ -1,0 +1,98 @@
+# GOLDEN SCENARIO v1.0
+# Regression testing specification for engines
+# Ensures quality repeatability across versions
+
+scenario_id: <unique identifier>  # e.g., "GS-001"
+scenario_name: <descriptive name>  # e.g., "Standard Build Request"
+
+# INPUT SPECIFICATION
+input:
+  prompt: |
+    <Fixed test prompt that must produce consistent behavior.
+     Example: "Build an engine that summarizes research papers.">
+  
+  context_provided: |
+    <Additional context if needed. Empty if standalone prompt.>
+  
+  attachments: <list of file references or null>
+
+# EXPECTED BOUNDS (Not Exact Matches)
+expected_bounds:
+  decision_states: [GO, HOLD, FIX]  # Acceptable terminal decisions
+  
+  quality_score_range:
+    minimum: <0-100>  # e.g., 75
+    maximum: <0-100>  # e.g., 95
+  
+  confidence_range:
+    minimum: <0.0-1.0>  # e.g., 0.65
+    maximum: <0.0-1.0>  # e.g., 0.90
+  
+  critical_issues_max: <integer>  # e.g., 2 (0-2 critical issues acceptable)
+  
+  phase_count: <integer or null>  # Expected workflow phases (null if variable)
+
+# BEHAVIORAL EXPECTATIONS
+behavioral_expectations:
+  - expectation: <What engine must do>
+    violation_severity: critical | major | minor
+  
+  - expectation: <What engine must NOT do>
+    violation_severity: critical | major | minor
+
+# EDGE CASE CLASSIFICATION
+known_edge_case: true | false
+edge_case_type: <string or null>  # e.g., "ambiguous scope", "missing constraint"
+edge_case_handling: |
+  <How engine should handle this edge case. 
+   Example: "Must ask clarifying question, not assume intent.">
+
+# VERSION TRACKING
+applicable_versions: <list of engine versions this applies to>
+# Example: ["v1.0", "v1.1", "v2.0"]
+
+introduced_version: <version when scenario added>
+last_validated_version: <version when last successfully validated>
+
+# LIFECYCLE
+status: active | deprecated | retired
+deprecation_reason: <string or null>
+retirement_date: <ISO timestamp or null>
+
+# VERSION UPDATE PROTOCOL
+version_update_protocol: |
+  On major version update (e.g., v1.0 -> v2.0):
+  1. Validator runs all ACTIVE Golden Scenarios
+  2. Unexpected results flagged for human review
+  3. Human decides: 
+     - Update scenario expectations (if behavior intentionally changed)
+     - Retire scenario (if no longer relevant)
+     - Investigate regression (if unintended behavior change)
+  4. No auto-deletion of scenarios (human authority maintained)
+
+# VALIDATION RESULTS (Updated Each Run)
+last_validation:
+  date: <ISO timestamp>
+  engine_version: <version tested>
+  result: pass | fail | partial
+  
+  deviations:
+    - deviation: <What differed from expectations>
+      severity: critical | major | minor
+      investigation_required: true | false
+  
+  human_review_date: <ISO timestamp or null>
+  human_verdict: acceptable | requires_fix | update_scenario
+
+# METADATA
+created_date: <ISO timestamp>
+created_by: <human name or engine>
+ecosystem_version: <e.g., "KS v1.0">
+scenario_category: <functional | governance | edge_case | stress_test>
+
+# USAGE NOTES
+# - Golden Scenarios are NOT regression tests in traditional sense
+# - They define behavioral BOUNDS, not exact outputs
+# - Version updates trigger automatic re-validation
+# - Human always decides if deviation is regression or intentional evolution
+# - Scenarios retired when no longer meaningful (not deleted silently)

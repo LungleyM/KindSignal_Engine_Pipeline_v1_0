@@ -1,0 +1,270 @@
+# GOVERNANCE DIRECTIVE TEMPLATE
+# GD-xxxx Format Specification
+
+---
+
+## DIRECTIVE HEADER
+
+gd_id: GD-xxxx  # Sequential numbering, 4 digits (e.g., GD-0001)
+gd_title: <Descriptive Title>  # e.g., "Override Abuse Threshold"
+gd_version: <version>  # e.g., "1.0"
+
+issued_by: EGE
+issued_date: <ISO timestamp>
+approved_by: <human name>
+approval_date: <ISO timestamp>
+
+---
+
+## SCOPE
+
+scope: ecosystem | engine | domain
+
+# If scope = engine, specify:
+applicable_engines: <list of engine names>
+# Example: ["KS Engine Plan v1.0", "KS Engine Validate v1.0"]
+
+# If scope = domain, specify:
+applicable_domains: <list of ACM domains>
+# Example: ["Governance Interface", "State & Memory Handling"]
+
+---
+
+## DIRECTIVE (Binding Rule)
+
+directive: |
+  <The binding rule that engines must follow. 
+   Clear, unambiguous, actionable.
+   
+   Example:
+   "If ≥3 Guardian veto overrides occur within a single 90-day lookback period, 
+   Validator MUST flag 'EGE review recommended' in scorecard. 
+   Human decides: initiate EGE review or accept pattern with justification.">
+
+---
+
+## RATIONALE
+
+rationale: |
+  <Why this directive exists. What governance failure it prevents.
+   
+   Example:
+   "Prevents slow erosion of Guardian veto authority. Three overrides may indicate:
+   - Guardian calibration drift (overly sensitive)
+   - Systematic governance bypass
+   - Exceptional circumstances requiring constitutional review
+   
+   Human oversight ensures pattern interpretation contextual, not mechanical.">
+
+---
+
+## CONSTRAINTS
+
+constraints:
+  must:
+    - <What engines MUST do>
+    - <Required behavior 1>
+    - <Required behavior 2>
+  
+  must_not:
+    - <What engines MUST NOT do>
+    - <Prohibited behavior 1>
+    - <Prohibited behavior 2>
+
+---
+
+## ENFORCEMENT
+
+enforcement_mechanism: |
+  <How this directive is enforced. What happens if violated.
+   
+   Example:
+   "Validator checks override log during validation runs.
+   If threshold exceeded:
+     1. Validator scorecard flags 'EGE review recommended'
+     2. Human notified via scorecard
+     3. Human decides: initiate EGE review or justify acceptance
+     4. Decision logged in Governance Telemetry
+   
+   No automatic blocking. Human authority preserved.">
+
+violation_consequences: |
+  <What happens if directive violated (intentionally or accidentally).
+   
+   Example:
+   "If Validator fails to flag threshold exceedance:
+     - Validator regression test updated to catch this failure
+     - Incident logged for Validator rebuild consideration
+   
+   If Human bypasses review recommendation without justification:
+     - Override logged in Governance Telemetry
+     - Flagged in next Ecosystem Health Report">
+
+---
+
+## LIFECYCLE
+
+effective_from: <ISO timestamp>  # When directive becomes active
+expires: <ISO timestamp or null>  # null = permanent until superseded
+
+supersedes: <GD-xxxx or null>  # Reference to superseded GD (if any)
+superseded_by: <GD-xxxx or null>  # Filled when this GD superseded
+
+review_trigger: |
+  <What conditions trigger review of this directive.
+   
+   Example:
+   "Review triggered by:
+   - 6 months of zero threshold exceedances (may be over-sensitive)
+   - 3+ threshold exceedances in single quarter (may be under-sensitive)
+   - Ecosystem-wide override pattern change
+   - Human request">
+
+---
+
+## COMPLIANCE TRACKING
+
+compliance_mandatory: true | false  # true = engines must enforce, false = advisory
+
+compliance_check_frequency: <string>  # e.g., "per validation run", "quarterly"
+
+compliance_reporting:
+  reported_by: <engine name>  # e.g., "KS Engine Validate v1.0"
+  reported_to: <recipient>  # e.g., "Governance Telemetry Log"
+  report_format: <string>  # e.g., "GD-xxxx compliance: [status]"
+
+---
+
+## IMPACT ASSESSMENT
+
+affected_engines:
+  - engine: <name>
+    impact: <high | medium | low>
+    changes_required: |
+      <What this engine must change to comply>
+
+affected_workflows:
+  - workflow: <name>
+    impact: <high | medium | low>
+    behavioral_change: |
+      <How this workflow changes>
+
+governance_burden:
+  increased_burden: <high | medium | low>
+  justification: |
+    <Why increased burden acceptable>
+
+---
+
+## METADATA
+
+ecosystem_version: <string>  # e.g., "KS v1.0"
+tier_impact: <4.X -> 4.Y or null>  # If GD advances tier capability
+sa_aim_impact: <Level X -> Level Y or null>  # If GD affects SA-AIM level
+
+related_ceib: <CEIB UUID or null>  # If GD enforces CEIB constraint
+related_ein: <EIN-xxxx or null>  # If GD implements adopted EIN
+
+---
+
+## EXAMPLES (Illustrative GDs)
+
+---
+
+### EXAMPLE 1: GD-0001 - Override Abuse Threshold
+
+gd_id: GD-0001
+gd_title: Override Abuse Threshold
+gd_version: 1.0
+scope: ecosystem
+directive: |
+  If ≥3 Guardian veto overrides occur within a single 90-day lookback period, 
+  Validator MUST flag "EGE review recommended" in scorecard.
+rationale: Prevents slow erosion of Guardian veto authority
+constraints:
+  must:
+    - Validator counts overrides in lookback period
+    - Validator flags threshold exceedance
+  must_not:
+    - Validator automatically blocks operations
+    - Engines bypass human decision
+enforcement_mechanism: Validator scorecard flagging + human decision
+effective_from: 2026-01-15T00:00:00Z
+expires: null
+
+---
+
+### EXAMPLE 2: GD-0002 - Memory Contract Expiry
+
+gd_id: GD-0002
+gd_title: Memory Contract Expiry
+gd_version: 1.0
+scope: domain
+applicable_domains: ["State & Memory Handling"]
+directive: |
+  Cross-session Memory Contracts without explicit human renewal 
+  expire after 180 days from creation_date.
+  Validator flags expired contracts as UNKNOWN in evidence summary.
+rationale: Prevents stale memory from influencing decisions indefinitely
+constraints:
+  must:
+    - Validator checks Memory Contract creation_date
+    - Validator flags contracts >180 days as expired
+  must_not:
+    - Engines use expired memory without human re-approval
+enforcement_mechanism: Validator evidence classification during validation runs
+effective_from: 2026-01-15T00:00:00Z
+expires: null
+
+---
+
+### EXAMPLE 3: GD-0003 - CEIB Succession Protocol
+
+gd_id: GD-0003
+gd_title: CEIB Succession Protocol
+gd_version: 1.0
+scope: ecosystem
+directive: |
+  When a CEIB must evolve, create successor CEIB with:
+  - New ceib_id
+  - parent_ceib_id = predecessor UUID
+  - succession_rationale justifying divergence
+  - Human approval required
+  
+  Predecessor CEIB marked: status = superseded, superseded_by = new UUID
+rationale: Maintains CEIB lineage for audit trail, prevents intent drift via mutation
+constraints:
+  must:
+    - All successor CEIBs reference parent
+    - All succession requires human approval
+    - All predecessor CEIBs archived (not deleted)
+  must_not:
+    - Mutate existing CEIB
+    - Create orphan CEIBs (no parent_ceib_id if not initial)
+enforcement_mechanism: Validator checks CEIB succession compliance during build validation
+effective_from: 2026-01-15T00:00:00Z
+expires: null
+
+---
+
+## USAGE NOTES
+
+**For EGE:**
+- Generate GDs based on governance needs (erosion, innovation, incident)
+- Sequential numbering (GD-0001, GD-0002, ...)
+- Version GDs if updated (1.0 -> 1.1 for minor, 2.0 for major)
+
+**For Engines:**
+- Load all active GDs at session start
+- Check compliance during operation
+- Log violations
+- Never bypass without human override (which is logged)
+
+**For Human:**
+- Approve all GD issuance
+- Override GDs if necessary (logged)
+- Initiate GD reviews as needed
+
+---
+
+**END GOVERNANCE DIRECTIVE TEMPLATE**

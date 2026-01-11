@@ -1,0 +1,367 @@
+# ECOSYSTEM INTELLIGENCE NOTE TEMPLATE
+# EIN-xxxx Format Specification
+
+---
+
+## HEADER
+
+ein_id: EIN-xxxx  # Sequential numbering, 4 digits (e.g., EIN-0001)
+ein_title: <Descriptive Title>  # e.g., "Hybrid Memory Architecture Pattern"
+ein_version: <version>  # e.g., "1.0"
+
+submitted_by:
+  source_type: validator | planner | external_research | human
+  source_name: <engine name + version or human name>
+  submission_date: <ISO timestamp>
+
+---
+
+## OBSERVATION
+
+observation: |
+  <The intelligence insight discovered.
+   
+   Example:
+   "Production AI systems increasingly use hybrid memory architectures 
+   combining vector embeddings (semantic search) with graph structures 
+   (relationship traversal). This pattern appears in 12/20 reviewed 
+   production systems (60% adoption rate).
+   
+   Key benefits observed:
+   - Semantic search for content retrieval
+   - Graph traversal for relationship reasoning
+   - Better performance than pure vector or pure graph
+   
+   Source: arXiv 2024-12, GitHub production implementations">
+
+---
+
+## CLASSIFICATION
+
+risk_or_opportunity: risk | opportunity | neutral_intelligence
+
+# If risk:
+risk_severity: critical | high | medium | low | informational
+risk_description: |
+  <What could go wrong if this insight ignored>
+
+# If opportunity:
+opportunity_value: high | medium | low
+opportunity_description: |
+  <What improvement possible if adopted>
+
+# If neutral:
+intelligence_value: high | medium | low
+intelligence_description: |
+  <Why this insight matters>
+
+---
+
+## SUGGESTED ACTION (Optional)
+
+suggested_action: |
+  <What should be done with this intelligence.
+   
+   Example:
+   "Consider hybrid memory architecture for cross-session memory:
+   - Vector embeddings for 'user prefers concise responses' (semantic)
+   - Graph structure for 'Engine X depends on Engine Y' (relationship)
+   
+   Implementation would require:
+   - Memory Contract schema update
+   - Validator memory arbitration protocol update
+   - Estimated effort: Medium (M)
+   
+   Benefits:
+   - More intelligent memory retrieval
+   - Better cross-engine relationship tracking
+   
+   Risks:
+   - Increased complexity
+   - Requires memory backend (not just JSON file)">
+
+---
+
+## SUPPORTING EVIDENCE
+
+evidence:
+  - type: research_paper | production_implementation | industry_report | observation
+    source: <citation or URL>
+    relevance: HIGH | MEDIUM | LOW
+    date: <publication or observation date>
+    key_finding: |
+      <1-2 sentence extract>
+
+  - type: <...>
+    source: <...>
+    # Repeat for multiple evidence sources
+
+evidence_quality: strong | moderate | weak
+evidence_gaps: |
+  <What's unknown or unclear. Where more research needed.>
+
+---
+
+## ECOSYSTEM IMPACT ASSESSMENT
+
+affected_components:
+  - component: <engine or domain>
+    impact: high | medium | low
+    change_required: |
+      <What would need to change>
+
+constitutional_implications:
+  - Does this require CEIB updates? <yes | no>
+  - Does this respect anti-autonomy? <yes | no | unclear>
+  - Does this affect Tier ceiling? <yes | no>
+  - Tier impact: <4.X -> 4.Y or null>
+
+governance_burden:
+  increased_burden: high | medium | low | none
+  justification: |
+    <Why burden acceptable or why minimal>
+
+---
+
+## ADOPTION STATUS
+
+adoption_status: proposed | under_review | adopted | rejected | deferred
+
+# If under_review:
+review_assigned_to: EGE
+review_deadline: <ISO timestamp or null>
+
+# If adopted:
+adoption_decision_date: <ISO timestamp>
+adoption_decision_by: <human name>
+implementation_via: <GD-xxxx reference>
+implementation_timeline: |
+  <When/how this will be implemented>
+
+# If rejected:
+rejection_date: <ISO timestamp>
+rejection_reason: |
+  <Why rejected. Must be substantive.
+   
+   Valid rejection reasons:
+   - Violates constitutional principles
+   - Increases autonomy (Tier-5 creep)
+   - Excessive governance burden
+   - Insufficient evidence quality
+   - Timing not appropriate (defer)>
+
+# If deferred:
+deferred_date: <ISO timestamp>
+deferred_reason: |
+  <Why deferred. When to reconsider.>
+reconsider_trigger: |
+  <Condition that triggers reconsideration>
+
+---
+
+## INNOVATION ARBITRATION RECORD
+
+evaluated_by: EGE
+evaluation_date: <ISO timestamp>
+
+evaluation_criteria:
+  constitutional_compliance:
+    passes_8_principles: <yes | no>
+    notes: |
+      <Any constitutional concerns>
+  
+  tier_ceiling_respect:
+    respects_tier_4_9_ceiling: <yes | no>
+    tier_5_risk: <yes | no>
+    notes: |
+      <Any autonomy creep concerns>
+  
+  cross_engine_compatibility:
+    compatible: <yes | no | requires_changes>
+    affected_engines: <list>
+    notes: |
+      <Compatibility assessment>
+  
+  governance_burden:
+    acceptable: <yes | no>
+    burden_level: high | medium | low
+    notes: |
+      <Burden justification>
+  
+  reversibility:
+    reversible: <yes | no | partial>
+    rollback_complexity: high | medium | low
+    notes: |
+      <Reversibility assessment>
+
+overall_verdict: ADOPT | REJECT | DEFER
+verdict_rationale: |
+  <Summary reasoning for verdict>
+
+---
+
+## HUMAN APPROVAL
+
+human_reviewed: <yes | no>
+human_verdict: <approve | reject | modify>
+human_notes: |
+  <Chair's assessment and decision rationale>
+
+human_override:
+  used: <yes | no>
+  override_reason: |
+    <If human overrode EGE recommendation, why>
+
+---
+
+## METADATA
+
+ecosystem_version: <string>  # e.g., "KS v1.0"
+related_ceib: <CEIB UUID or null>
+related_gd: <GD-xxxx or null>  # If EIN becomes GD
+related_eins: <list of EIN-xxxx or null>  # Related intelligence
+
+intelligence_source_refs:
+  - <Intelligence Label UUID if from Custom GPT research>
+  - <External source if from literature>
+
+---
+
+## LIFECYCLE
+
+created_date: <ISO timestamp>
+last_updated: <ISO timestamp>
+status: active | archived | superseded
+archived_date: <ISO timestamp or null>
+superseded_by: <EIN-xxxx or null>
+
+---
+
+## EXAMPLES (Illustrative EINs)
+
+---
+
+### EXAMPLE 1: EIN-0001 - Hybrid Memory Architecture
+
+ein_id: EIN-0001
+ein_title: Hybrid Memory Architecture Pattern (Vector + Graph)
+submitted_by:
+  source_type: external_research
+  source_name: Custom GPT Intelligence Sweep (DEEP)
+  submission_date: 2026-01-10T00:00:00Z
+
+observation: |
+  Production AI systems increasingly combine vector embeddings with graph 
+  structures for memory. 60% adoption rate in reviewed systems (12/20).
+  
+  Benefits: Semantic search + relationship reasoning
+  Evidence: arXiv 2024-12, GitHub repos
+
+risk_or_opportunity: opportunity
+opportunity_value: medium
+
+suggested_action: |
+  Implement hybrid memory for cross-session Memory Contracts:
+  - Vector: semantic memory (preferences)
+  - Graph: relationship memory (engine dependencies)
+  Effort: Medium | Complexity: +40%
+
+adoption_status: under_review
+evaluation_criteria:
+  constitutional_compliance:
+    passes_8_principles: yes
+  tier_ceiling_respect:
+    respects_tier_4_9_ceiling: yes
+    tier_5_risk: no
+  governance_burden:
+    acceptable: yes
+    burden_level: medium
+
+---
+
+### EXAMPLE 2: EIN-0002 - Decision Quality Calibration Drift
+
+ein_id: EIN-0002
+ein_title: Decision Quality Calibration Drift Detected
+submitted_by:
+  source_type: validator
+  source_name: KS Engine Validate v1.0
+  submission_date: 2026-01-12T00:00:00Z
+
+observation: |
+  Validator detected 15% increase in "confidence = HIGH" decisions 
+  over 90-day period, but post-decision stress replay shows 
+  8% regression rate (vs 3% baseline).
+  
+  Interpretation: Confidence calibration drifting upward (overconfidence).
+
+risk_or_opportunity: risk
+risk_severity: medium
+
+suggested_action: |
+  Issue GD requiring quarterly confidence calibration review.
+  Validator recalibrates confidence thresholds based on stress replay outcomes.
+
+adoption_status: adopted
+adoption_decision_by: Martin Lungley
+implementation_via: GD-0004
+implementation_timeline: Q1 2026
+
+---
+
+### EXAMPLE 3: EIN-0003 - Self-Updating Memory Proposal (REJECTED)
+
+ein_id: EIN-0003
+ein_title: Self-Updating Memory Based on User Patterns
+submitted_by:
+  source_type: planner
+  source_name: KS Engine Plan v1.0
+  submission_date: 2026-01-15T00:00:00Z
+
+observation: |
+  Engine Plan observed user frequently specifies "concise responses" 
+  across multiple sessions. Proposed: Memory Contract automatically 
+  created after 3+ instances without explicit human approval.
+
+risk_or_opportunity: opportunity
+opportunity_value: low
+
+adoption_status: rejected
+rejection_date: 2026-01-16T00:00:00Z
+rejection_reason: |
+  Violates anti-autonomy principles (Tier-5 exclusion).
+  Memory writes require explicit human approval.
+  Auto-creation = memory-driven behavior change = prohibited.
+  
+  Alternative: Engine may SUGGEST memory creation to human after pattern detected.
+
+evaluation_criteria:
+  tier_ceiling_respect:
+    respects_tier_4_9_ceiling: no
+    tier_5_risk: yes
+    notes: "Autonomy creep - self-updating without human approval"
+
+---
+
+## USAGE NOTES
+
+**For Engines:**
+- Submit EINs for innovations discovered during operation
+- EIN = observation + suggested action (not demand)
+- EGE evaluates, human decides
+
+**For EGE:**
+- Evaluate EINs against constitutional criteria
+- Recommend adoption/rejection
+- If adopted: generate GD for implementation
+
+**For Human:**
+- Final authority on EIN adoption
+- May override EGE recommendation (logged)
+- Approve implementation timelines
+
+**Critical:** EINs never change behavior by themselves. Adoption requires GD issuance.
+
+---
+
+**END ECOSYSTEM INTELLIGENCE NOTE TEMPLATE**

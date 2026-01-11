@@ -1,0 +1,192 @@
+# CONTEXT BRIEF TEMPLATES v1.0
+# Sole cross-LLM handoff artefact
+# Two variants: BUILD (new engines) and REBUILD (existing engines)
+
+# ============================================================================
+# CONTEXT BRIEF - BUILD (New Engine Creation)
+# ============================================================================
+
+context_type: BUILD
+engine_name: <string>  # e.g., "KS Engine Build"
+engine_version: <target version>  # e.g., "v1.0"
+
+# INTENT SUMMARY
+intent_summary: |
+  <Plain language: What this engine does, why it exists, primary use case.
+   2-3 sentences maximum. Must align with CEIB intent_statement.>
+
+# SCOPE
+scope_included:
+  - <Capability 1 this engine MUST have>
+  - <Capability 2 this engine MUST have>
+  - <Workflow 1 this engine MUST support>
+
+scope_excluded:
+  - <What this engine must NOT do>
+  - <Anti-pattern 1 to avoid>
+  - <Boundary constraint>
+
+# CONSTRAINTS (Non-Negotiable)
+constraints:
+  - non_autonomy: true  # No self-triggering, no self-promotion
+  - no_memory_write: <true | false>  # Engine-specific
+  - determinism_required: true  # Predictable behavior mandatory
+  - hitl_required: true  # Human-in-the-loop sovereignty
+  - snapshot_governed: true  # Operates within frozen snapshot
+  - <Additional domain-specific constraints>
+
+# INPUTS (What engine receives)
+inputs:
+  artefact_refs:
+    - <Reference to CEIB>
+    - <Reference to schemas (Decision Record Canon, etc.)>
+    - <Reference to shared libraries (if applicable)>
+    - <User-provided specifications or files>
+  context_from_upstream:
+    - <If receives Context Brief from another engine>
+    - <If receives intelligence from Custom GPT>
+
+# SUCCESS CRITERIA
+success_criteria:
+  acceptance_tests:
+    - <Test 1: Engine must successfully...>
+    - <Test 2: Engine must refuse to...>
+    - <Test 3: Golden scenario must pass>
+  quality_targets:
+    - SA-AIM Level: <2 | 3 | 4>
+    - ACM domains: <list domain targets, e.g., "Determinism ≥3">
+    - Tier ceiling: <4.8 | 4.9>
+  non_regression:
+    - <Must not reduce capability X from v3.0>
+    - <Must maintain governance property Y>
+
+# AUTHORITY
+authority:
+  approved_by: <human name>
+  approval_date: <ISO timestamp>
+  ceib_ref: <CEIB UUID this Context Brief implements>
+
+# PLATFORM ALLOCATION
+platform: Claude | ChatGPT
+rationale: <Why this platform (token economy, capability, etc.)>
+
+# EXPECTED OUTPUTS
+outputs:
+  - Core Manifest
+  - Enactment Library
+  - Startup Prompt
+  - Context Brief (for this engine's usage)
+  - Project Instructions (Claude + ChatGPT if dual-platform)
+
+# METADATA
+created_date: <ISO timestamp>
+created_by_engine: <e.g., "Engine Architect v3.0" or manual>
+ecosystem_version: <e.g., "v3.0 -> KS v1.0 upgrade">
+
+
+# ============================================================================
+# CONTEXT BRIEF - REBUILD (Existing Engine Modification)
+# ============================================================================
+
+context_type: REBUILD
+engine_name: <string>  # e.g., "KS Engine Plan"
+current_version: <string>  # e.g., "v3.0"
+target_version: <string>  # e.g., "v1.0" (KS nomenclature)
+
+# CHANGE INTENT
+change_intent: |
+  <What is allowed to change and why. Specific, bounded. 
+   Example: "Add CEIB immutability enforcement. Split board from 
+   procedural execution. Maintain all v3.0 board voting logic.">
+
+# EXPLICIT NON-GOALS
+explicit_non_goals:
+  - <What must NOT change>
+  - <v3.0 capability to preserve>
+  - <Boundary that must remain intact>
+
+# PRIOR ARTEFACT SUITE (Required for Rebuild)
+prior_artefacts:
+  - file: <Core Manifest v3.0>
+    hash: <sha256>
+  - file: <Enactment Library v3.0>
+    hash: <sha256>
+  - file: <Startup Prompt v3.0>
+    hash: <sha256>
+  - file: <Context Brief v3.0>
+    hash: <sha256>
+
+# REGRESSION RISKS (Acknowledged)
+regression_risks:
+  - risk: <Potential regression 1>
+    mitigation: <How to prevent>
+  - risk: <Potential regression 2>
+    mitigation: <How to prevent>
+
+# CONSTRAINTS (Non-Negotiable)
+constraints:
+  - maintain_v3_0_capabilities: <list must-preserve features>
+  - non_autonomy: true
+  - determinism_required: true
+  - hitl_required: true
+  - snapshot_governed: true
+
+# SUCCESS CRITERIA
+success_criteria:
+  acceptance_tests:
+    - <All v3.0 Golden Scenarios must pass>
+    - <New capability test 1>
+    - <New capability test 2>
+  quality_targets:
+    - SA-AIM Level: <maintain or improve>
+    - ACM domains: <no regression, specify improvements>
+    - Tier progression: <current tier -> target tier>
+
+# AUTHORITY
+authority:
+  approved_by: <human name>
+  approval_date: <ISO timestamp>
+  ceib_ref: <CEIB UUID or succession lineage>
+
+# PLATFORM ALLOCATION
+platform: Claude | ChatGPT
+rationale: <Why this platform>
+
+# EXPECTED OUTPUTS
+outputs:
+  - Updated Core Manifest
+  - Updated Enactment Library
+  - Updated Startup Prompt
+  - Updated Context Brief
+  - Updated Project Instructions
+  - Rebuild Report (changelog + rationale)
+
+# METADATA
+created_date: <ISO timestamp>
+created_by_engine: <e.g., "Engine Architect v3.0">
+ecosystem_version: <e.g., "v3.0 -> KS v1.0 upgrade">
+
+
+# ============================================================================
+# USAGE NOTES
+# ============================================================================
+
+# BUILD vs REBUILD Selection:
+# - BUILD: No prior artefacts, greenfield engine creation
+# - REBUILD: Requires full prior artefact suite with hashes
+
+# Context Brief as Handoff Contract:
+# - Sole cross-LLM communication mechanism
+# - Chat history NEVER substitutes for Context Brief
+# - Fresh chat receives Context Brief + asks 3-5 clarifying questions
+# - Human answers questions, engine proceeds to build
+
+# Versioning:
+# - Context Briefs are versioned with engines
+# - Updated Context Briefs require human approval
+# - Rebuild report documents all changes
+
+# Hash Integrity:
+# - Context Brief hash links to CEIB hash
+# - Build output hash links to Context Brief hash
+# - Hash chain enables tamper detection

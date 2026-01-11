@@ -1,0 +1,101 @@
+# INTELLIGENCE LABEL v1.0
+# Provenance specification for delegated Custom GPT intelligence
+# Intelligence is per-build, follows engine lifecycle, then archived
+
+intelligence_id: <uuid>
+intelligence_type: research | pattern_analysis | validation | comparative
+
+# SOURCE
+source:
+  provider: Custom GPT  # Fixed for this ecosystem
+  custom_gpt_name: <string>  # e.g., "Research Assistant v2.1"
+  custom_gpt_version: <string or null>
+  
+delegated_by_engine: <engine name + version>  # e.g., "KS Engine Plan v1.0"
+delegation_date: <ISO timestamp>
+
+# SEARCH PARAMETERS
+search_parameters:
+  depth: LIGHT | STANDARD | DEEP | SWEEP
+  # LIGHT: 5-8 searches
+  # STANDARD: 15-20 searches
+  # DEEP: 25-35 searches
+  # SWEEP: 40-60+ searches
+  
+  query: |
+    <Research question or intelligence request>
+  
+  constraints:
+    - <Constraint 1, e.g., "2024-2025 sources only">
+    - <Constraint 2, e.g., "Peer-reviewed + production implementations">
+  
+  search_count: <integer>  # Actual searches conducted
+
+# SOURCE BREAKDOWN
+source_breakdown:
+  western_sources: <integer count>
+  chinese_sources: <integer count>
+  peer_reviewed: <integer count>
+  production_implementations: <integer count>
+  industry_reports: <integer count>
+
+# CONFIDENCE ASSESSMENT
+source_confidence:
+  self_assessed: <0.0-1.0>  # Custom GPT's self-assessment
+  validated_by_engine: <0.0-1.0 or null>  # Engine's re-assessment
+  validator_score: <0.0-1.0 or null>  # Validator's independent score
+
+# FINDINGS SUMMARY
+findings_summary: |
+  <3-5 key findings synthesized by Custom GPT.
+   Example: "1. Hybrid memory patterns (vector + graph) dominant in production...">
+
+novel_approaches: |
+  <Approaches not in Claude base knowledge, discovered via intelligence.>
+
+common_failures: |
+  <Failure modes to avoid, discovered via intelligence.>
+
+# LIMITATIONS
+limitations:
+  - <Limitation 1, e.g., "No access to proprietary research">
+  - <Limitation 2, e.g., "Translation quality variance for Chinese sources">
+  - <Known gap 1>
+
+# LIFECYCLE (Per-Build Only)
+applicable_to_build: <build UUID or engine name + version>
+build_phase: plan | build | rebuild | validate
+intelligence_archived: true | false
+archive_date: <ISO timestamp or null>
+archive_location: <file path or repository location>
+
+# AUTHORITY & TRUST
+authority_level: non_authoritative  # Fixed - intelligence informs, never decides
+re_evaluated_by:
+  - engine: <engine name>
+    date: <ISO timestamp>
+    verdict: accepted | rejected | partial | flagged_for_review
+
+# USAGE CONSTRAINTS
+constraints:
+  - Intelligence never bypasses governance
+  - Intelligence never bypasses HITL controls
+  - Intelligence re-enters as labelled, not as truth
+  - Intelligence quality assessed by receiving engine
+  - Intelligence may be rejected or partially used
+
+# METADATA
+created_date: <ISO timestamp>
+ecosystem_version: <e.g., "KS v1.0">
+intelligence_schema_version: 1.0
+
+# PROVENANCE HASH
+hash: <sha256 of intelligence package>
+# Enables verification that intelligence wasn't altered in transit
+
+# USAGE NOTES
+# - Intelligence is RESEARCH-ONLY, never authoritative
+# - Per-build lifecycle: gathered -> used -> archived
+# - Not cross-session memory (expires with build completion)
+# - Archived for audit trail, not for automatic reuse
+# - Future builds may reference archived intelligence but must validate freshness

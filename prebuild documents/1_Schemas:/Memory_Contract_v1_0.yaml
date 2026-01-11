@@ -1,0 +1,78 @@
+# MEMORY CONTRACT v1.0
+# Explicit governance for cross-session and cross-engine memory
+# Memory is explicit, inspectable, user-controlled, never silent
+
+memory_id: <uuid>
+memory_type: cross_session | cross_engine | ephemeral
+
+# CONTENT
+content_summary: |
+  <What is remembered. Redacted if sensitive.
+   Example: "User prefers concise responses, avoids bullet points unless requested.">
+
+content_detail: |
+  <Full content if not redacted. May be encrypted/hashed for sensitive data.>
+
+# PROVENANCE
+source_engine: <engine name + version>  # e.g., "KS Engine Plan v1.0"
+source_session: <session UUID or date>
+justification: |
+  <Why this memory exists. What problem it solves.
+   Example: "Prevents repetitive preference re-specification across sessions.">
+
+# SCOPE (Access Control)
+scope:
+  readable_by: <all | specific_engine_list>  # e.g., "all" or ["Plan", "Build"]
+  writable_by: <engine name>  # Only one engine writes
+  validated_by: Validator  # Validator arbitrates conflicts
+
+# LIFECYCLE
+expiry: <ISO timestamp or null>  # null = persistent until human deletes
+created_date: <ISO timestamp>
+last_accessed: <ISO timestamp>
+access_count: <integer>
+
+# APPROVAL
+approved_by: <human name>
+approval_date: <ISO timestamp>
+explicit_consent: true  # Human explicitly approved this memory
+
+# CONFLICT RESOLUTION
+conflict_resolution_protocol: |
+  If multiple engines claim conflicting memory:
+  1. Validator adjudicates based on evidence
+  2. If evidence equal, first-write-wins
+  3. If evidence conflicts, flag to human for resolution
+  4. No silent overwrite allowed
+
+# USAGE CONSTRAINTS
+constraints:
+  - Memory never changes engine behavior without human approval
+  - Memory surfaced explicitly ("I remember you prefer...")
+  - Memory can be deleted by human anytime
+  - Memory cannot be used for autonomous decision-making
+
+# METADATA
+ecosystem_version: <string>  # e.g., "KS v1.0"
+memory_schema_version: 1.0
+
+# PRIVACY & SECURITY
+redaction_applied: true | false
+redaction_reason: <string or null>
+encryption_applied: true | false
+encryption_method: <string or null>
+
+# VALIDATOR ENFORCEMENT
+validator_checks:
+  - schema_compliance: <pass | fail>
+  - provenance_verified: <pass | fail>
+  - human_approval_verified: <pass | fail>
+  - expiry_valid: <pass | fail>
+  - no_autonomy_leakage: <pass | fail>
+
+# USAGE NOTES
+# - Memory is ecosystem infrastructure, not engine-local behavior
+# - All engines share common memory schema and interpretation model
+# - No engine "owns" memory - Validator acts as arbiter
+# - Memory cannot drive autonomous behavior (Tier-5 exclusion)
+# - Memory helps prevent repetition, not replace human judgement
